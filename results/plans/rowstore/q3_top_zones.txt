@@ -1,0 +1,42 @@
+Limit (actual time=3195.837..3196.007 rows=10.00 loops=1)
+  Buffers: shared hit=40386
+  ->  Sort (actual time=3195.835..3196.004 rows=10.00 loops=1)
+        Sort Key: (sum(t.total_amount)) DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=40386
+        ->  Finalize GroupAggregate (actual time=3195.172..3195.911 rows=259.00 loops=1)
+              Group Key: z.borough, z.zone
+              Buffers: shared hit=40386
+              ->  Gather Merge (actual time=3195.157..3195.551 rows=746.00 loops=1)
+                    Workers Planned: 2
+                    Workers Launched: 2
+                    Buffers: shared hit=40386
+                    ->  Sort (actual time=3182.658..3182.679 rows=248.67 loops=3)
+                          Sort Key: z.borough, z.zone
+                          Sort Method: quicksort  Memory: 55kB
+                          Buffers: shared hit=40386
+                          Worker 0:  Sort Method: quicksort  Memory: 54kB
+                          Worker 1:  Sort Method: quicksort  Memory: 55kB
+                          ->  Partial HashAggregate (actual time=3182.261..3182.403 rows=248.67 loops=3)
+                                Group Key: z.borough, z.zone
+                                Batches: 1  Memory Usage: 192kB
+                                Buffers: shared hit=40370
+                                Worker 0:  Batches: 1  Memory Usage: 208kB
+                                Worker 1:  Batches: 1  Memory Usage: 208kB
+                                ->  Hash Join (actual time=0.160..1695.150 rows=975652.67 loops=3)
+                                      Hash Cond: (t.pickup_zone_id = z.zone_id)
+                                      Buffers: shared hit=40370
+                                      Columnar Check: vectorized join disabled
+                                      ->  Parallel Seq Scan on yellow_trips t (actual time=0.005..308.232 rows=975652.67 loops=3)
+                                            Buffers: shared hit=40361
+                                            Columnar Check: table is not in the columnar store
+                                      ->  Hash (actual time=0.147..0.148 rows=265.00 loops=3)
+                                            Buckets: 1024  Batches: 1  Memory Usage: 24kB
+                                            Buffers: shared hit=9
+                                            ->  Seq Scan on taxi_zones z (actual time=0.033..0.084 rows=265.00 loops=3)
+                                                  Buffers: shared hit=9
+                                                  Columnar Check: table is too small
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.267 ms
+Execution Time: 3196.099 ms

@@ -1,0 +1,31 @@
+Sort (actual time=3050.798..3050.900 rows=5.00 loops=1)
+  Sort Key: (count(*)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=14
+  ->  Finalize GroupAggregate (actual time=3050.771..3050.890 rows=5.00 loops=1)
+        Group Key: payment_type
+        Buffers: shared hit=14
+        ->  Gather Merge (actual time=3050.699..3050.806 rows=13.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              Buffers: shared hit=14
+              ->  Sort (actual time=2911.033..2911.041 rows=4.33 loops=3)
+                    Sort Key: payment_type
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=14
+                    Worker 0:  Sort Method: quicksort  Memory: 25kB
+                    Worker 1:  Sort Method: quicksort  Memory: 25kB
+                    ->  Partial HashAggregate (actual time=2911.008..2911.017 rows=4.33 loops=3)
+                          Group Key: payment_type
+                          Batches: 1  Memory Usage: 32kB
+                          Worker 0:  Batches: 1  Memory Usage: 48kB
+                          Worker 1:  Batches: 1  Memory Usage: 48kB
+                          ->  Parallel Append (actual time=0.127..1188.455 rows=975395.00 loops=3)
+                                ->  Parallel Custom Scan (columnar scan) on yellow_trips (actual time=0.126..856.515 rows=975395.00 loops=3)
+                                      Filter: (fare_amount > '0'::numeric)
+                                      Rows Removed by Columnar Filter: 258
+                                      Columnar cache search mode: native
+                                ->  Parallel Seq Scan on yellow_trips (never executed)
+                                      Filter: (fare_amount > '0'::numeric)
+Planning Time: 0.229 ms
+Execution Time: 3051.022 ms

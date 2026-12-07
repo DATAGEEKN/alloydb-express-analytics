@@ -1,0 +1,18 @@
+GroupAggregate (actual time=79.674..108.850 rows=24.00 loops=1)
+  Group Key: ((EXTRACT(hour FROM pickup_at))::integer)
+  Buffers: temp read=498 written=499
+  I/O Timings: temp read=0.978 write=2.325
+  ->  Sort (actual time=78.816..86.027 rows=96664.00 loops=1)
+        Sort Key: ((EXTRACT(hour FROM pickup_at))::integer)
+        Sort Method: external merge  Disk: 3984kB
+        Buffers: temp read=498 written=499
+        I/O Timings: temp read=0.978 write=2.325
+        ->  Append (actual time=0.106..58.561 rows=96664.00 loops=1)
+              ->  Custom Scan (columnar scan) on yellow_trips (actual time=0.105..48.158 rows=96664.00 loops=1)
+                    Filter: (rate_code_id = 2)
+                    Rows Removed by Columnar Filter: 2830294
+                    Columnar cache search mode: native
+              ->  Seq Scan on yellow_trips (never executed)
+                    Filter: (rate_code_id = 2)
+Planning Time: 0.227 ms
+Execution Time: 109.590 ms

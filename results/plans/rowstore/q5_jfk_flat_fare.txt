@@ -1,0 +1,20 @@
+GroupAggregate (actual time=334.736..376.396 rows=24.00 loops=1)
+  Group Key: ((EXTRACT(hour FROM pickup_at))::integer)
+  Buffers: shared hit=40445
+  ->  Gather Merge (actual time=333.453..347.294 rows=96664.00 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=40445
+        ->  Sort (actual time=331.095..332.665 rows=32221.33 loops=3)
+              Sort Key: ((EXTRACT(hour FROM pickup_at))::integer)
+              Sort Method: quicksort  Memory: 3680kB
+              Buffers: shared hit=40445
+              Worker 0:  Sort Method: quicksort  Memory: 1897kB
+              Worker 1:  Sort Method: quicksort  Memory: 1856kB
+              ->  Parallel Seq Scan on yellow_trips (actual time=0.019..321.099 rows=32221.33 loops=3)
+                    Filter: (rate_code_id = 2)
+                    Rows Removed by Filter: 943431
+                    Buffers: shared hit=40361
+                    Columnar Check: table is not in the columnar store
+Planning Time: 0.147 ms
+Execution Time: 376.475 ms

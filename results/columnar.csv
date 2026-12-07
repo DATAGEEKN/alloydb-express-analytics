@@ -1,0 +1,7 @@
+query,median_ms,min_ms,max_ms,runs,columnar_scan
+q1_daily_revenue,3612.5,3510.4,3792.8,5,True
+q2_hourly_demand,5241.8,5146.3,5342.8,5,True
+q3_top_zones,3864.0,3288.6,3989.2,5,True
+q4_tip_by_payment,2946.4,2876.2,3123.9,5,True
+q5_jfk_flat_fare,117.4,92.0,536.0,5,True
+q6_rolling_7day,1433.9,1376.2,1558.0,5,True

@@ -1,0 +1,178 @@
+[
+  {
+    "query": "q0_control_plain_groupby",
+    "off_ms": 1434.1,
+    "on_ms": 527.0,
+    "speedup": 2.72,
+    "columnar_used_on": true,
+    "columnar_used_off": false,
+    "on_runs": [
+      459.435,
+      519.189,
+      527.0,
+      530.256,
+      583.839
+    ],
+    "off_runs": [
+      1487.188,
+      1339.595,
+      1441.492,
+      1434.077,
+      1382.108
+    ]
+  },
+  {
+    "query": "q1_daily_revenue",
+    "off_ms": 2165.9,
+    "on_ms": 3608.8,
+    "speedup": 0.6,
+    "columnar_used_on": true,
+    "columnar_used_off": false,
+    "on_runs": [
+      3557.451,
+      3608.79,
+      4389.741,
+      3429.871,
+      3654.297
+    ],
+    "off_runs": [
+      2319.791,
+      2251.692,
+      2165.877,
+      2127.217,
+      1928.858
+    ]
+  },
+  {
+    "query": "q1b_daily_revenue_stored_date",
+    "off_ms": 1446.7,
+    "on_ms": 528.8,
+    "speedup": 2.74,
+    "columnar_used_on": true,
+    "columnar_used_off": false,
+    "on_runs": [
+      545.246,
+      528.807,
+      520.796,
+      613.299,
+      525.996
+    ],
+    "off_runs": [
+      1373.083,
+      1531.23,
+      1420.322,
+      1446.733,
+      1625.479
+    ]
+  },
+  {
+    "query": "q2_hourly_demand",
+    "off_ms": 2886.0,
+    "on_ms": 5478.2,
+    "speedup": 0.53,
+    "columnar_used_on": true,
+    "columnar_used_off": false,
+    "on_runs": [
+      5203.655,
+      6172.145,
+      5123.839,
+      5478.205,
+      5900.538
+    ],
+    "off_runs": [
+      2864.23,
+      2877.238,
+      2886.011,
+      3145.294,
+      3733.418
+    ]
+  },
+  {
+    "query": "q3_top_zones",
+    "off_ms": 2926.1,
+    "on_ms": 3503.4,
+    "speedup": 0.84,
+    "columnar_used_on": true,
+    "columnar_used_off": false,
+    "on_runs": [
+      3831.478,
+      3288.266,
+      4192.455,
+      3288.498,
+      3503.358
+    ],
+    "off_runs": [
+      3002.794,
+      2926.14,
+      2898.304,
+      3076.469,
+      2869.633
+    ]
+  },
+  {
+    "query": "q4_tip_by_payment",
+    "off_ms": 2731.6,
+    "on_ms": 3175.8,
+    "speedup": 0.86,
+    "columnar_used_on": true,
+    "columnar_used_off": false,
+    "on_runs": [
+      3175.809,
+      3038.82,
+      3291.747,
+      3430.89,
+      3068.238
+    ],
+    "off_runs": [
+      2598.596,
+      2595.481,
+      2809.849,
+      2731.559,
+      2783.146
+    ]
+  },
+  {
+    "query": "q5_jfk_flat_fare",
+    "off_ms": 443.1,
+    "on_ms": 95.5,
+    "speedup": 4.64,
+    "columnar_used_on": true,
+    "columnar_used_off": false,
+    "on_runs": [
+      95.64,
+      95.503,
+      95.364,
+      106.185,
+      94.422
+    ],
+    "off_runs": [
+      443.067,
+      487.307,
+      432.479,
+      452.096,
+      401.968
+    ]
+  },
+  {
+    "query": "q6_rolling_7day",
+    "off_ms": 1079.9,
+    "on_ms": 1463.2,
+    "speedup": 0.74,
+    "columnar_used_on": true,
+    "columnar_used_off": false,
+    "on_runs": [
+      1509.276,
+      1434.386,
+      1463.237,
+      1540.274,
+      1416.36
+    ],
+    "off_runs": [
+      1022.518,
+      1079.901,
+      1118.778,
+      912.287,
+      1084.113
+    ]
+  }
+]

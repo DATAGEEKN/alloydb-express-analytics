@@ -1,0 +1,16 @@
+Sort (actual time=5625.208..5625.297 rows=168.00 loops=1)
+  Sort Key: ((EXTRACT(isodow FROM pickup_at))::integer), ((EXTRACT(hour FROM pickup_at))::integer)
+  Sort Method: quicksort  Memory: 31kB
+  ->  HashAggregate (actual time=5624.974..5625.235 rows=168.00 loops=1)
+        Group Key: ((EXTRACT(isodow FROM pickup_at))::integer), ((EXTRACT(hour FROM pickup_at))::integer)
+        Batches: 1  Memory Usage: 609kB
+        ->  Gather (actual time=0.510..3224.196 rows=2926958.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              ->  Parallel Append (actual time=0.024..3311.490 rows=975652.67 loops=3)
+                    ->  Parallel Custom Scan (columnar scan) on yellow_trips (actual time=0.023..2997.022 rows=975652.67 loops=3)
+                          Rows Removed by Columnar Filter: 0
+                          Columnar cache search mode: native
+                    ->  Parallel Seq Scan on yellow_trips (never executed)
+Planning Time: 0.179 ms
+Execution Time: 5625.482 ms

@@ -1,0 +1,17 @@
+WindowAgg (actual time=1465.206..1465.241 rows=31.00 loops=1)
+  Window: w1 AS (ORDER BY ((yellow_trips.pickup_at)::date) ROWS BETWEEN '6'::bigint PRECEDING AND CURRENT ROW)
+  Storage: Memory  Maximum Storage: 17kB
+  Buffers: shared hit=40361
+  ->  Sort (actual time=1465.179..1465.184 rows=31.00 loops=1)
+        Sort Key: ((yellow_trips.pickup_at)::date)
+        Sort Method: quicksort  Memory: 25kB
+        Buffers: shared hit=40361
+        ->  HashAggregate (actual time=1464.728..1465.140 rows=31.00 loops=1)
+              Group Key: (yellow_trips.pickup_at)::date
+              Batches: 1  Memory Usage: 2081kB
+              Buffers: shared hit=40361
+              ->  Seq Scan on yellow_trips (actual time=0.033..740.105 rows=2926958.00 loops=1)
+                    Buffers: shared hit=40361
+                    Columnar Check: table is not in the columnar store
+Planning Time: 0.151 ms
+Execution Time: 1466.317 ms

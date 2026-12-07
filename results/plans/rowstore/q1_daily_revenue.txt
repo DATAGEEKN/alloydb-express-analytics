@@ -1,0 +1,13 @@
+Sort (actual time=2487.018..2487.022 rows=31.00 loops=1)
+  Sort Key: ((date_trunc('day'::text, pickup_at))::date)
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=40361
+  ->  HashAggregate (actual time=2486.903..2487.005 rows=31.00 loops=1)
+        Group Key: (date_trunc('day'::text, pickup_at))::date
+        Batches: 1  Memory Usage: 553kB
+        Buffers: shared hit=40361
+        ->  Seq Scan on yellow_trips (actual time=0.026..1445.129 rows=2926958.00 loops=1)
+              Buffers: shared hit=40361
+              Columnar Check: table is not in the columnar store
+Planning Time: 0.120 ms
+Execution Time: 2487.165 ms

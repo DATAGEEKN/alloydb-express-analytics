@@ -1,0 +1,16 @@
+Sort (actual time=3869.483..3869.626 rows=31.00 loops=1)
+  Sort Key: ((date_trunc('day'::text, pickup_at))::date)
+  Sort Method: quicksort  Memory: 26kB
+  ->  HashAggregate (actual time=3869.350..3869.605 rows=31.00 loops=1)
+        Group Key: ((date_trunc('day'::text, pickup_at))::date)
+        Batches: 1  Memory Usage: 553kB
+        ->  Gather (actual time=1.630..2127.510 rows=2926958.00 loops=1)
+              Workers Planned: 2
+              Workers Launched: 2
+              ->  Parallel Append (actual time=0.023..1884.250 rows=975652.67 loops=3)
+                    ->  Parallel Custom Scan (columnar scan) on yellow_trips (actual time=0.023..1500.734 rows=975652.67 loops=3)
+                          Rows Removed by Columnar Filter: 0
+                          Columnar cache search mode: native
+                    ->  Parallel Seq Scan on yellow_trips (never executed)
+Planning Time: 0.183 ms
+Execution Time: 3869.799 ms
