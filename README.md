@@ -204,3 +204,7 @@ gcloud alloydb clusters delete $CLUSTER_ID --region=$REGION --force --project=$P
 | Connection URL fails to parse | URL-encode the password (`#` starts a URL fragment) |
 | Variables empty after a Cloud Shell reset | Keep them in `~/express.env`, sourced from `.bashrc` |
 | Back-to-back runs vary by up to 60% | Use medians of several runs, interleave on/off (`ab_test.py`) |
+
+![Speed-up by query: columnar wins only when the scan filters or aggregates](images/columnar_speedup_chart.png)
+
+![Same question, two query shapes: date_trunc() vs a stored generated column](images/columnar_plan_comparison.png)
